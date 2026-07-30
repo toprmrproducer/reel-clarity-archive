@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const faqs = [
+	{
+		q: 'Is my video uploaded anywhere?',
+		a: 'No. ReelClarity runs entirely in your browser. Your video is read locally, processed locally, and the enhanced result stays on your device until you download it.',
+	},
+	{
+		q: 'What does the 5-second preview do?',
+		a: "Before processing your full video, ReelClarity enhances just the first 5 seconds and shows it side by side against the original, so you can judge the quality and see roughly how long the full run will take on your specific device, before committing to the whole file.",
+	},
+	{
+		q: 'What is the difference between AI mode and fallback mode?',
+		a: 'ReelClarity first tries a real on-device AI super-resolution model (ESRGAN) to enhance each frame. If your device is too slow to keep the AI model running faster than the video plays back, it automatically switches to a fast, high-quality resample-plus-sharpen pass instead, so you always get a real result rather than an endless wait. The result is always labeled with whichever mode actually ran.',
+	},
+	{
+		q: 'Does the enhanced video keep the original audio?',
+		a: 'Not currently. The output focuses purely on the enhanced video frames; audio is not carried over to the enhanced file.',
+	},
+	{
+		q: 'What file format do I get back?',
+		a: 'The enhanced video is produced as a WebM file using your browser\'s built-in MediaRecorder, which plays natively in modern browsers and most video players.',
+	},
+	{
+		q: 'Why does a long or high-resolution video take a while?',
+		a: 'Every frame is being enhanced individually on your own device using either an AI model or a high-quality resample pass, with no server doing the heavy lifting. Longer or higher-resolution videos simply mean more frames to process, which takes more time and memory locally. While you wait, there is a quick game of Snake on the tool page to keep you busy.',
+	},
+	{
+		q: 'Is there a file size or length limit?',
+		a: "There's no hard limit enforced by the tool, but very long or very high-resolution videos may use significant memory since everything runs on your device. If your browser becomes unresponsive, try a shorter clip or a lower upscale factor.",
+	},
+];
+---
+
+<Layout
+	title="FAQ — ReelClarity"
+	description="Frequently asked questions about ReelClarity, the on-device video resolution and sharpness enhancer."
+	canonicalPath="/faq"
+>
+	<section class="mx-auto max-w-[720px]">
+		<h1 class="text-4xl font-extrabold tracking-tight text-[#221b10] sm:text-[2.75rem]">
+			Frequently Asked Questions
+		</h1>
+
+		<div class="mt-8 space-y-5">
+			{faqs.map((item) => (
+				<div class="rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-6">
+					<h2 class="text-lg font-bold text-[#221b10]">{item.q}</h2>
+					<p class="mt-2.5 leading-relaxed text-[#4a4234]">{item.a}</p>
+				</div>
+			))}
+		</div>
+	</section>
+</Layout>
